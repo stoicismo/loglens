@@ -5,9 +5,13 @@ on:
   pull_request:
 
 jobs:
-  test:
+  # The logcore and prefs packages are pure Go (no cgo, no GUI toolkit),
+  # so they vet and test on every OS, including Windows runners without a
+  # stable gcc setup.
+  test-core:
     runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
@@ -15,16 +19,14 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: "1.23"
-      - name: Install Linux GUI dependencies (for the build job toolchain)
-        if: runner.os == 'Linux'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y gcc libgl1-mesa-dev xorg-dev
       - name: Vet core packages
-        run: go vet ./internal/...
-      - name: Test
-        run: go test ./...
+        run: go vet ./internal/logcore/... ./internal/prefs/...
+      - name: Test core packages
+        run: go test ./internal/logcore/... ./internal/prefs/...
 
+  # The UI package needs cgo and the Fyne/GLFW native libraries, so it is
+  # vetted, tested (headlessly, via Fyne's test driver), and built on
+  # Linux with the full dependency set.
   build-linux:
     runs-on: ubuntu-latest
     steps:
@@ -35,6 +37,10 @@ jobs:
       - name: Install Fyne build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y gcc libgl1-mesa-dev xorg-dev
+          sudo apt-get install -y gcc libgl1-mesa-dev xorg-dev libwayland-dev libxkbcommon-dev
+      - name: Vet
+        run: go vet ./...
+      - name: Test
+        run: go test ./...
       - name: Build
         run: go build -o loglens .

@@ -14,7 +14,8 @@ can — are the same, just with a window attached.
 ## Run it
 
 You need Go (1.23 or later), a C compiler (Fyne uses cgo/OpenGL), and on
-Linux the usual Fyne dependencies (`libgl1-mesa-dev`, `xorg-dev`).
+Linux the usual Fyne dependencies (`libgl1-mesa-dev`, `xorg-dev`,
+`libwayland-dev`, `libxkbcommon-dev`).
 
 ```bash
 go build -o loglens .
