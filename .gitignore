@@ -1,0 +1,5 @@
+/loglens
+/loglens.exe
+*.exe
+*.test
+__debug_bin*

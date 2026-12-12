@@ -1,0 +1,13 @@
+2026-12-12T09:00:01 INFO  server starting on port 8080
+2026-12-12T09:00:02 DEBUG loading configuration from /etc/app/config.toml
+2026-12-12T09:00:03 INFO  connected to database (pool size 10)
+2026-12-12T09:00:05 WARN  cache hit ratio below threshold: 0.42
+2026-12-12T09:00:07 INFO  request completed path=/health status=200 duration=3ms
+2026-12-12T09:00:09 ERROR database query failed: connection reset by peer
+2026-12-12T09:00:09   at store.(*DB).Query (store.go:118)
+2026-12-12T09:00:10 WARN  retrying request id=8f31 attempt=2
+2026-12-12T09:00:12 INFO  request completed path=/api/items status=200 duration=41ms
+2026-12-12T09:00:15 DEBUG gc pause 2.1ms
+2026-12-12T09:00:18 ERROR upstream timeout after 5000ms
+2026-12-12T09:00:20 INFO  circuit breaker closed for upstream api
+2026-12-12T09:00:25 INFO  scheduled backup finished in 4.2s
